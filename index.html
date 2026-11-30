@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حكاية أثر | HIKAYA ATHAR AI</title>
+<style>
+:root{--bg:#101114;--panel:#191a20;--gold:#d9b66f;--muted:#a9a9b2;--line:#30313a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f5ef;font-family:Tahoma,Arial,sans-serif}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#101114ee;backdrop-filter:blur(12px)}
+.brand{font-size:23px;font-weight:800;color:var(--gold)}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#ddd}
+.pill{border:1px solid #6c5935;color:var(--gold);padding:8px 13px;border-radius:30px;font-size:12px}
+main{max-width:1060px;margin:auto;padding:55px 22px 80px}
+.hero{text-align:center}.eyebrow{color:var(--gold);letter-spacing:1px;font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);margin:14px 0}.lead{color:var(--muted);font-size:17px;line-height:1.9;margin:0 auto 28px;max-width:650px}
+.hero-art{height:260px;border-radius:22px;border:1px solid #4b402c;background:linear-gradient(110deg,#14161b88,#17120c55),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=85') center 48%/cover;display:flex;align-items:end;padding:22px;text-align:right;box-shadow:0 25px 70px #0008}
+.hero-art span{color:#fff;text-shadow:0 2px 12px #000;font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;margin-top:28px}
+.panel h2{margin:0 0 8px;font-size:22px}.sub{color:var(--muted);font-size:13px;margin:0 0 22px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.choice{background:#202129;border:1px solid #373842;border-radius:15px;padding:19px;text-align:right;cursor:pointer;transition:.2s}
+.choice:hover,.choice.active{border-color:var(--gold);background:#29251d}
+.ico{font-size:25px;display:block;margin-bottom:12px}.choice strong{display:block;margin-bottom:7px}.choice small{color:var(--muted);line-height:1.7}
+textarea{width:100%;min-height:145px;background:#111217;border:1px solid #393a43;border-radius:13px;color:white;padding:15px;font:inherit;resize:vertical;line-height:1.8}
+.upload{border:1px dashed #716044;border-radius:13px;padding:18px;text-align:center;color:var(--muted);margin-top:13px}
+input[type=file]{max-width:100%;margin-top:10px;color:#ccc}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:12px;padding:14px 22px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:var(--gold);color:#17130b}.secondary{background:#292a32;color:#eee;border:1px solid #41424b}
+.note{color:var(--muted);font-size:12px;line-height:1.8}
+.status{margin-top:14px;color:var(--gold);font-size:13px;min-height:22px}
+footer{text-align:center;color:#777;padding:25px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:700px){.choices{grid-template-columns:1fr}.hero-art{height:190px}main{padding-top:35px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">حكاية أثر <small>HIKAYA ATHAR AI</small></div>
+  <div class="pill">استوديو صناعة الأفلام</div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">كل حكاية تترك أثراً</div>
+    <h1>حوّل حكايتك إلى <span style="color:var(--gold)">فيلم سينمائي</span></h1>
+    <p class="lead">قدّم روايتك أو صورك أو مجرد فكرة، ودع حكاية أثر يساعدك على تحويلها إلى تجربة سينمائية.</p>
+    <div class="hero-art"><span>من الخيال تبدأ الحكاية… وإلى الشاشة يصل أثرها.</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>كيف تريد أن تبدأ؟</h2>
+    <p class="sub">اختر طريقة واحدة لإدخال مادة فيلمك.</p>
+    <div class="choices">
+      <button class="choice active" data-mode="idea"><span class="ico">✍️</span><strong>كتابة فكرة</strong><small>اكتب الفكرة باختصار وسنطوّرها إلى قصة.</small></button>
+      <button class="choice" data-mode="story"><span class="ico">📖</span><strong>رواية أو قصة</strong><small>أضف نصاً أو ملفاً يحتوي على قصتك.</small></button>
+      <button class="choice" data-mode="images"><span class="ico">🖼️</span><strong>صور مرجعية</strong><small>أضف صور الشخصيات أو الأماكن أو الأجواء.</small></button>
+    </div>
+    <div style="margin-top:24px">
+      <label for="storyText" style="display:block;margin-bottom:10px;font-weight:bold">فكرة الفيلم أو نص القصة</label>
+      <textarea id="storyText" placeholder="اكتب فكرتك هنا… مثال: فتاة تعثر على رسالة قديمة تكشف سر عائلتها."></textarea>
+      <div class="upload">
+        <div>📎 إضافة ملفات وصور</div>
+        <input id="files" type="file" multiple accept=".txt,.pdf,.doc,.docx,image/*">
+        <div class="note">هذه نسخة واجهة أولية. رفع الملفات هنا محلي للتجربة فقط، ولم يتم ربطه بعد بخدمة معالجة أو توليد فيديو.</div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="start">ابدأ إعداد فيلمي</button>
+        <button class="secondary" id="clear">مسح المدخلات</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>رحلة صناعة الفيلم</h2>
+    <p class="sub">سيعمل النظام النهائي على تنفيذ هذه الخطوات تلقائياً.</p>
+    <div class="choices">
+      <div class="choice"><span class="ico">📝</span><strong>السيناريو</strong><small>تحليل القصة وتقسيمها إلى فصول ومشاهد.</small></div>
+      <div class="choice"><span class="ico">🎞️</span><strong>المشاهد</strong><small>إنتاج مقاطع قصيرة مع الحفاظ على اتساق الشخصيات.</small></div>
+      <div class="choice"><span class="ico">🎧</span><strong>الفيلم النهائي</strong><small>تركيب المقاطع والصوت والموسيقى والانتقالات تلقائياً.</small></div>
+    </div>
+  </section>
+</main>
+<footer>حكاية أثر – HIKAYA ATHAR AI · كل حكاية تترك أثراً</footer>
+<script>
+const choices=[...document.querySelectorAll('.choice[data-mode]')];
+choices.forEach(btn=>btn.addEventListener('click',()=>{
+  choices.forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+  const mode=btn.dataset.mode, field=document.querySelector('#storyText');
+  field.placeholder=mode==='idea'?'اكتب فكرتك هنا… مثال: فتاة تعثر على رسالة قديمة تكشف سر عائلتها.':mode==='story'?'الصق نص الرواية أو ملخص القصة هنا…':'اكتب وصفاً للصور التي سترفقها، إن رغبت…';
+}));
+document.querySelector('#start').addEventListener('click',()=>{
+  const text=document.querySelector('#storyText').value.trim();
+  const files=document.querySelector('#files').files;
+  const status=document.querySelector('#status');
+  if(!text && !files.length){status.textContent='أضف فكرة أو نصاً أو ملفاً للبدء.';return;}
+  status.textContent='تم استلام مدخلاتك في النموذج التجريبي. ربط محرك الذكاء الاصطناعي وإنتاج الفيديو سيكون في المرحلة التالية.';
+});
+document.querySelector('#clear').addEventListener('click',()=>{
+  document.querySelector('#storyText').value='';document.querySelector('#files').value='';
+  document.querySelector('#status').textContent='تم مسح المدخلات.';
+});
+</script>
+</body>
+</html>
