@@ -99,5 +99,41 @@ document.querySelector('#clear').addEventListener('click',()=>{
   document.querySelector('#status').textContent='تم مسح المدخلات.';
 });
 </script>
+  <section id="story-input" style="padding:25px;max-width:800px;margin:30px auto;text-align:center;background:#171717;color:white;border-radius:15px;">
+  <h2>🎬 ابدأ حكايتك</h2>
+  <p>أدخل عنوان روايتك وقصتك لنبدأ رحلتنا السينمائية.</p>
+
+  <input id="story-title" type="text" placeholder="عنوان الرواية"
+  style="width:90%;padding:12px;margin:10px;border-radius:8px;">
+
+  <textarea id="story-text" placeholder="اكتب قصتك هنا..."
+  style="width:90%;height:180px;padding:12px;margin:10px;border-radius:8px;"></textarea>
+
+  <input id="story-file" type="file" accept=".txt,.md">
+
+  <br><br>
+
+  <button onclick="prepareStory()"
+  style="padding:14px 25px;background:#c49a45;color:white;border:0;border-radius:8px;font-size:17px;">
+  ابدأ معالجة الرواية
+  </button>
+
+  <p id="story-status"></p>
+</section>
+
+<script>
+function prepareStory() {
+  const title = document.getElementById("story-title").value.trim();
+  const story = document.getElementById("story-text").value.trim();
+  const status = document.getElementById("story-status");
+
+  if (!title || !story) {
+    status.textContent = "يرجى إدخال عنوان الرواية ونص القصة.";
+    return;
+  }
+
+  status.textContent = "تم استلام القصة بنجاح، وهي جاهزة للمرحلة التالية.";
+}
+</script>
 </body>
 </html>
