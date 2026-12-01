@@ -135,5 +135,139 @@ function prepareStory() {
   status.textContent = "تم استلام القصة بنجاح، وهي جاهزة للمرحلة التالية.";
 }
 </script>
+  
+<section id="chapter-work" dir="rtl" style="max-width:850px;margin:35px auto;padding:25px;background:#171717;color:#fff;border-radius:16px;text-align:center;">
+  <h2 style="color:#c49a45;">🎬 معالجة الرواية سينمائياً</h2>
+  <p>نعالج روايتك فصلاً بعد فصل، ولا ننتقل إلى الفصل التالي إلا بعد اعتمادك.</p>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-number">رقم الفصل</label>
+    <input id="chapter-number" type="number" min="1" value="1"
+      style="display:block;width:90%;padding:12px;margin:10px auto;border-radius:8px;">
+  </div>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-name">عنوان الفصل</label>
+    <input id="chapter-name" type="text" placeholder="اكتب عنوان الفصل"
+      style="display:block;width:90%;padding:12px;margin:10px auto;border-radius:8px;">
+  </div>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-text">نص الفصل</label>
+    <textarea id="chapter-text" placeholder="ضع نص الفصل هنا..."
+      style="display:block;width:90%;height:200px;padding:12px;margin:10px auto;border-radius:8px;"></textarea>
+  </div>
+
+  <button onclick="approveChapter()"
+    style="padding:13px 22px;background:#c49a45;color:#fff;border:0;border-radius:8px;font-size:16px;">
+    اعتماد الفصل
+  </button>
+
+  <button onclick="nextChapter()"
+    style="padding:13px 22px;background:#444;color:#fff;border:0;border-radius:8px;font-size:16px;margin:8px;">
+    إضافة الفصل التالي
+  </button>
+
+  <p id="chapter-status" aria-live="polite"></p>
+  <div id="chapter-list" style="text-align:right;margin-top:20px;"></div>
+</section>
+</script>
+
+<section id="chapter-work" dir="rtl" style="max-width:850px;margin:35px auto;padding:25px;background:#171717;color:#fff;border-radius:16px;text-align:center;">
+  <h2 style="color:#c49a45;">🎬 معالجة الرواية سينمائياً</h2>
+  <p>نعالج روايتك فصلاً بعد فصل، ولا ننتقل إلى الفصل التالي إلا بعد اعتمادك.</p>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-number">رقم الفصل</label>
+    <input id="chapter-number" type="number" min="1" value="1"
+      style="display:block;width:90%;padding:12px;margin:10px auto;border-radius:8px;">
+  </div>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-name">عنوان الفصل</label>
+    <input id="chapter-name" type="text" placeholder="اكتب عنوان الفصل"
+      style="display:block;width:90%;padding:12px;margin:10px auto;border-radius:8px;">
+  </div>
+
+  <div style="margin:20px 0;">
+    <label for="chapter-text">نص الفصل</label>
+    <textarea id="chapter-text" placeholder="ضع نص الفصل هنا..."
+      style="display:block;width:90%;height:200px;padding:12px;margin:10px auto;border-radius:8px;"></textarea>
+  </div>
+
+  <button onclick="approveChapter()"
+    style="padding:13px 22px;background:#c49a45;color:#fff;border:0;border-radius:8px;font-size:16px;">
+    اعتماد الفصل
+  </button>
+
+  <button onclick="nextChapter()"
+    style="padding:13px 22px;background:#444;color:#fff;border:0;border-radius:8px;font-size:16px;margin:8px;">
+    إضافة الفصل التالي
+  </button>
+
+  <p id="chapter-status" aria-live="polite"></p>
+  <div id="chapter-list" style="text-align:right;margin-top:20px;"></div>
+</section>
+
+<script>
+(function () {
+  let approvedChapters = [];
+
+  window.approveChapter = function () {
+    const number = document.getElementById("chapter-number").value;
+    const name = document.getElementById("chapter-name").value.trim();
+    const content = document.getElementById("chapter-text").value.trim();
+    const status = document.getElementById("chapter-status");
+
+    if (!number || Number(number) < 1 || !name || !content) {
+      status.textContent = "يرجى إدخال رقم الفصل وعنوانه ونصه.";
+      return;
+    }
+
+    const existing = approvedChapters.find(
+      chapter => chapter.number === Number(number)
+    );
+
+    if (existing) {
+      status.textContent = "هذا الفصل معتمد مسبقاً.";
+      return;
+    }
+
+    approvedChapters.push({
+      number: Number(number),
+      name: name,
+      content: content
+    });
+
+    status.textContent = "تم اعتماد الفصل بنجاح.";
+    renderChapters();
+  };
+
+  window.nextChapter = function () {
+    const number = document.getElementById("chapter-number");
+    const name = document.getElementById("chapter-name");
+    const content = document.getElementById("chapter-text");
+
+    number.value = Number(number.value || 1) + 1;
+    name.value = "";
+    content.value = "";
+    document.getElementById("chapter-status").textContent =
+      "أدخل الفصل الجديد لمراجعته.";
+    name.focus();
+  };
+
+  function renderChapters() {
+    const list = document.getElementById("chapter-list");
+    list.replaceChildren();
+
+    approvedChapters.forEach(chapter => {
+      const item = document.createElement("p");
+      item.textContent = "✅ الفصل " + chapter.number + ": " + chapter.name;
+      list.appendChild(item);
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
