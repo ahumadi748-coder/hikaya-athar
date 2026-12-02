@@ -211,7 +211,7 @@ function prepareStory() {
 
 <script>
 (function () {
-  let approvedChapters = [];
+  let approvedChapters = JSON.parse(localStorage.getItem("hikayaApprovedChapters") || "[]");
 
   window.approveChapter = function () {
     const number = document.getElementById("chapter-number").value;
